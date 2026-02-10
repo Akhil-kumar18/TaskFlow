@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 // Create axios instance
 const api = axios.create({
@@ -44,7 +44,7 @@ export const authAPI = {
     const response = await api.post('/api/auth/signup', { name, email, password });
     return response.data;
   },
-  
+
   login: async (email, password) => {
     const response = await api.post('/api/auth/login', { email, password });
     return response.data;
@@ -59,26 +59,26 @@ export const tasksAPI = {
     if (filters.search) params.append('search', filters.search);
     if (filters.skip) params.append('skip', filters.skip);
     if (filters.limit) params.append('limit', filters.limit);
-    
+
     const response = await api.get(`/api/tasks?${params.toString()}`);
     return response.data;
   },
-  
+
   getTaskStats: async () => {
     const response = await api.get('/api/tasks/stats');
     return response.data;
   },
-  
+
   createTask: async (taskData) => {
     const response = await api.post('/api/tasks', taskData);
     return response.data;
   },
-  
+
   updateTask: async (id, taskData) => {
     const response = await api.put(`/api/tasks/${id}`, taskData);
     return response.data;
   },
-  
+
   deleteTask: async (id) => {
     const response = await api.delete(`/api/tasks/${id}`);
     return response.data;
@@ -91,7 +91,7 @@ export const profileAPI = {
     const response = await api.get('/api/profile');
     return response.data;
   },
-  
+
   updateProfile: async (profileData) => {
     const response = await api.put('/api/profile', profileData);
     return response.data;
